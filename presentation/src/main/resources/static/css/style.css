@@ -96,3 +96,13 @@ button:hover {
     color: var(--success-text);
     border-radius: 8px;
 }
+
+input.invalid {
+    border-color: #dc2626;
+}
+
+.field-error {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
