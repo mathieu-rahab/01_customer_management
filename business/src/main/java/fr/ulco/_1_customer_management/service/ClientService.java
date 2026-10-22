@@ -1,5 +1,6 @@
 package fr.ulco._1_customer_management.service;
 import fr.ulco._1_customer_management.dto.ClientDTO;
+import fr.ulco._1_customer_management.dto.CreateClientDTO;
 import fr.ulco._1_customer_management.mapper.ClientMapper;
 import fr.ulco._1_customer_management.entity.ClientEntity;
 import fr.ulco._1_customer_management.repository.ClientRepository;
@@ -41,11 +42,9 @@ public class ClientService {
     }
 
     // CREATE : Créer un nouveau client
-    public ClientDTO create(ClientDTO clientDTO) {
-        // On s'assure que l'ID est null pour forcer une création (INSERT)
-        clientDTO.setId(null);
-        clientDTO.setCompteId(4L); // Compte par défaut
+    public ClientDTO create(CreateClientDTO clientDTO) {
         ClientEntity entityToSave = ClientMapper.toEntity(clientDTO);
+        entityToSave.setCompteId(4L); // Compte par défaut
         ClientEntity savedEntity = clientRepository.save(entityToSave);
         return ClientMapper.toDTO(savedEntity);
     }
