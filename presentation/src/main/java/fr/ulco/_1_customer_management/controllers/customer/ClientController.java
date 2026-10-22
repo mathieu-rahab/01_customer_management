@@ -35,6 +35,12 @@ public class ClientController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/compte/{compteId}")
+    @Operation(summary = "Récupérer tous les clients rattachés à un ID de compte")
+    public List<ClientDTO> getClientsByCompteId(@PathVariable Long compteId) {
+        return clientService.findByCompteId(compteId);
+    }
+
     @PostMapping
     @Operation(summary = "Créer un nouveau client")
     public ResponseEntity<ClientDTO> createClient(@RequestBody ClientDTO clientDTO) {
