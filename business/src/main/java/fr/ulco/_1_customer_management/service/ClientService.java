@@ -44,6 +44,7 @@ public class ClientService {
     public ClientDTO create(ClientDTO clientDTO) {
         // On s'assure que l'ID est null pour forcer une création (INSERT)
         clientDTO.setId(null);
+        clientDTO.setCompteId(4L); // Compte par défaut
         ClientEntity entityToSave = ClientMapper.toEntity(clientDTO);
         ClientEntity savedEntity = clientRepository.save(entityToSave);
         return ClientMapper.toDTO(savedEntity);
