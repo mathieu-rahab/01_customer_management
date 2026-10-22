@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer un client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>Créer un client</h1>
+
+<p class="success" th:if="${success}" th:text="${success}"></p>
+
+<form th:action="@{/clients/create}" th:object="${client}" method="post">
+    <div>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" th:field="*{nom}" required maxlength="100">
+    </div>
+    <div>
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" th:field="*{prenom}" required maxlength="100">
+    </div>
+    <div>
+        <label for="dateDeNaissance">Date de naissance</label>
+        <input type="date" id="dateDeNaissance" th:field="*{dateDeNaissance}">
+    </div>
+    <div>
+        <label for="codePostal">Code postal</label>
+        <input type="text" id="codePostal" th:field="*{codePostal}" maxlength="10">
+    </div>
+    <div>
+        <label for="ville">Ville</label>
+        <input type="text" id="ville" th:field="*{ville}" maxlength="100">
+    </div>
+    <button type="submit">Créer</button>
+</form>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
