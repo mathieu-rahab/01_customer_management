@@ -27,6 +27,13 @@ public class ClientService {
                 .collect(Collectors.toList());
     }
 
+    public List<ClientDTO> findByCompteId(Long compteId) {
+        return clientRepository.findByCompteId(compteId)
+                .stream()
+                .map(ClientMapper::toDTO)
+                .collect(Collectors.toList());
+    }
+
     // READ ONE : Récupérer un client par son ID
     public Optional<ClientDTO> findById(Long id) {
         return clientRepository.findById(id)

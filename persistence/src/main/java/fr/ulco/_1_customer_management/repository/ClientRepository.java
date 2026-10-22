@@ -8,8 +8,6 @@ import java.util.List;
 
 @Repository
 public interface ClientRepository extends JpaRepository<ClientEntity, Long> {
-    // Spring génère automatiquement les méthodes save(), findById(), findAll(), deleteById()...
 
-    // Vous pouvez ajouter des recherches personnalisées simplement par le nom de la méthode :
-    List<ClientEntity> findByNomContainingIgnoreCase(String nom);
+    List<ClientEntity> findByCompteId(Long compteId);
 }
