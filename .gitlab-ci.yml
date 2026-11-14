@@ -1,0 +1,19 @@
+variables:
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+  GIT_DEPTH: "0"
+  MAVEN_OPTS: "-Dmaven.repo.local=${CI_PROJECT_DIR}/.m2/repository"
+
+sonarcloud-check:
+  image: maven:3.9-eclipse-temurin-21
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+      - .m2/repository
+  script:
+    # Compile, exécute les tests, génère le rapport XML JaCoCo et envoie le tout à SonarCloud
+    - mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'dev'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
