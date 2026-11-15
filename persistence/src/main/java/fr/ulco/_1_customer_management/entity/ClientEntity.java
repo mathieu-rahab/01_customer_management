@@ -11,19 +11,19 @@ public class ClientEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nom", nullable = false, length = 100)
+    @Column(name = "nom", nullable = false, length = 30)
     private String nom;
 
-    @Column(name = "prenom", nullable = false, length = 100)
+    @Column(name = "prenom", nullable = false, length = 30)
     private String prenom;
 
     @Column(name = "date_de_naissance")
     private LocalDate dateDeNaissance;
 
-    @Column(name = "code_postal", length = 10)
+    @Column(name = "code_postal", length = 5)
     private String codePostal;
 
-    @Column(name = "ville", length = 100)
+    @Column(name = "ville", length = 40)
     private String ville;
 
     @Column(name = "compte_id", nullable = true)
