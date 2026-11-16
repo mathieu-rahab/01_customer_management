@@ -13,6 +13,13 @@ sonarcloud-check:
   script:
     # Compile, exécute les tests, génère le rapport XML JaCoCo et envoie le tout à SonarCloud
     - mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+  artifacts:
+    when: always
+    reports:
+      # Rapports JUnit XML : tests unitaires et d'intégration de chaque module
+      junit:
+        - "**/target/surefire-reports/TEST-*.xml"
+        - "**/target/failsafe-reports/TEST-*.xml"
   rules:
     - if: $CI_COMMIT_BRANCH == 'dev'
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
