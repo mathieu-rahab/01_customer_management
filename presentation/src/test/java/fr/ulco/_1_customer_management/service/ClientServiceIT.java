@@ -32,7 +32,7 @@ class ClientServiceIT {
 
     @Test
     void doitAjouterEtRecupererUnClient() {
-        ClientDTO created = clientService.create(unNouveauClient());
+        ClientDTO created = clientService.create(unNouveauClient(), ClientService.COMPTE_PAR_DEFAUT);
 
         Optional<ClientDTO> found = clientService.findById(created.getId());
 
@@ -43,7 +43,7 @@ class ClientServiceIT {
 
     @Test
     void doitRetrouverLeClientCreeDansSonCompte() {
-        ClientDTO created = clientService.create(unNouveauClient());
+        ClientDTO created = clientService.create(unNouveauClient(), ClientService.COMPTE_PAR_DEFAUT);
 
         assertTrue(clientService.findByCompteId(4L).stream()
                 .anyMatch(c -> c.getId().equals(created.getId())));
@@ -51,7 +51,7 @@ class ClientServiceIT {
 
     @Test
     void doitModifierUnClient() {
-        ClientDTO created = clientService.create(unNouveauClient());
+        ClientDTO created = clientService.create(unNouveauClient(), ClientService.COMPTE_PAR_DEFAUT);
         created.setVille("Arras");
 
         clientService.update(created.getId(), created);
@@ -61,7 +61,7 @@ class ClientServiceIT {
 
     @Test
     void doitSupprimerUnClient() {
-        ClientDTO created = clientService.create(unNouveauClient());
+        ClientDTO created = clientService.create(unNouveauClient(), ClientService.COMPTE_PAR_DEFAUT);
 
         assertTrue(clientService.delete(created.getId()));
         assertTrue(clientService.findById(created.getId()).isEmpty());

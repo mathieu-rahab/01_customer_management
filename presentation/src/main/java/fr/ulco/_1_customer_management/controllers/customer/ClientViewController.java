@@ -2,8 +2,10 @@ package fr.ulco._1_customer_management.controllers.customer;
 
 import fr.ulco._1_customer_management.dto.ClientDTO;
 import fr.ulco._1_customer_management.dto.CreateClientDTO;
+import fr.ulco._1_customer_management.security.UtilisateurPrincipal;
 import fr.ulco._1_customer_management.service.ClientService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,6 +25,12 @@ public class ClientViewController {
         this.clientService = clientService;
     }
 
+    // Nom de l'utilisateur connecté, affiché dans la page
+    @ModelAttribute("utilisateurConnecte")
+    public String utilisateurConnecte(@AuthenticationPrincipal UtilisateurPrincipal utilisateur) {
+        return utilisateur != null ? utilisateur.getUsername() : null;
+    }
+
     // Affiche le formulaire de création
     @GetMapping("/create")
     public String showCreateForm(Model model) {
@@ -34,12 +42,13 @@ public class ClientViewController {
     @PostMapping("/create")
     public String createClient(@Valid @ModelAttribute("client") CreateClientDTO clientDTO,
                                BindingResult bindingResult,
-                               RedirectAttributes redirectAttributes) {
+                               RedirectAttributes redirectAttributes,
+                               @AuthenticationPrincipal UtilisateurPrincipal utilisateur) {
         // En cas d'erreur, on réaffiche le formulaire avec les messages et les valeurs saisies
         if (bindingResult.hasErrors()) {
             return "create-form";
         }
-        ClientDTO created = clientService.create(clientDTO);
+        ClientDTO created = clientService.create(clientDTO, ClientController.compteDeCreation(utilisateur));
         redirectAttributes.addFlashAttribute("success",
                 "Client " + created.getPrenom() + " " + created.getNom() + " créé.");
         return "redirect:/clients/create";

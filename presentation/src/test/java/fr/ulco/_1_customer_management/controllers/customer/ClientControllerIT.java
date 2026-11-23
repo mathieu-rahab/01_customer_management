@@ -2,34 +2,61 @@ package fr.ulco._1_customer_management.controllers.customer;
 
 import fr.ulco._1_customer_management.dto.ClientDTO;
 import fr.ulco._1_customer_management.dto.CreateClientDTO;
+import fr.ulco._1_customer_management.security.JwtService;
+import fr.ulco._1_customer_management.security.UtilisateurDetailsService;
 import fr.ulco._1_customer_management.service.ClientService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
 
 import java.time.LocalDate;
 
 import static org.hamcrest.Matchers.*;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 // Appels HTTP sur les routes de l'API, à travers toutes les couches (controller -> service -> H2)
+// Toutes les requêtes portent le jeton de l'administrateur (les règles de rôles sont testées dans ClientControllerSecurityIT)
 @SpringBootTest
-@AutoConfigureMockMvc
 @Transactional
 class ClientControllerIT {
 
     private static final String URL = "/api/clients";
 
-    @Autowired
     private MockMvc mockMvc;
 
     @Autowired
+    private WebApplicationContext context;
+
+    @Autowired
     private ClientService clientService;
+
+    @Autowired
+    private JwtService jwtService;
+
+    @Autowired
+    private UtilisateurDetailsService utilisateurDetailsService;
+
+    @Value("${app.seed.admin.username}")
+    private String adminUsername;
+
+    @BeforeEach
+    void setUp() {
+        String jeton = jwtService.generateToken(utilisateurDetailsService.loadUserByUsername(adminUsername));
+        mockMvc = MockMvcBuilders.webAppContextSetup(context)
+                .apply(springSecurity())
+                .defaultRequest(get("/").header(HttpHeaders.AUTHORIZATION, "Bearer " + jeton))
+                .build();
+    }
 
     private ClientDTO unClientEnBase() {
         CreateClientDTO dto = new CreateClientDTO();
@@ -38,7 +65,7 @@ class ClientControllerIT {
         dto.setDateDeNaissance(LocalDate.of(1990, 5, 1));
         dto.setCodePostal("59000");
         dto.setVille("Lille");
-        return clientService.create(dto);
+        return clientService.create(dto, ClientService.COMPTE_PAR_DEFAUT);
     }
 
     @Test

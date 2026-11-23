@@ -1,9 +1,12 @@
 package fr.ulco._1_customer_management.exceptions;
 
+import fr.ulco._1_customer_management.controllers.auth.AuthController;
 import fr.ulco._1_customer_management.controllers.customer.ClientController;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -12,7 +15,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import java.util.stream.Collectors;
 
 // Gestion des erreurs de l'API REST uniquement
-@RestControllerAdvice(assignableTypes = ClientController.class)
+@RestControllerAdvice(assignableTypes = {ClientController.class, AuthController.class})
 public class ApiExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
@@ -40,6 +43,18 @@ public class ApiExceptionHandler {
     public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         return error(HttpStatus.BAD_REQUEST, "PARAMETRES_INVALIDES",
                 "Le paramètre '" + ex.getName() + "' a une valeur invalide");
+    }
+
+    // Login / mot de passe incorrects
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException ex) {
+        return error(HttpStatus.UNAUTHORIZED, "IDENTIFIANTS_INVALIDES", "Nom d'utilisateur ou mot de passe incorrect");
+    }
+
+    // Droits insuffisants (@PreAuthorize ou client d'un autre compte)
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
+        return error(HttpStatus.FORBIDDEN, "ACCES_REFUSE", "Vous n'avez pas les droits pour accéder à cette ressource");
     }
 
     @ExceptionHandler(Exception.class)

@@ -13,6 +13,9 @@ import java.util.stream.Collectors;
 @Service
 public class ClientService {
 
+    // Compte utilisé quand un administrateur crée un client
+    public static final Long COMPTE_PAR_DEFAUT = 4L; // bouchon
+
     private final ClientRepository clientRepository;
 
     // Injection du repository via le constructeur (bonne pratique Spring)
@@ -42,9 +45,10 @@ public class ClientService {
     }
 
     // CREATE : Créer un nouveau client
-    public ClientDTO create(CreateClientDTO clientDTO) {
+    // Le client est rattaché au compte donné (celui de l'utilisateur connecté, ou le compte par défaut)
+    public ClientDTO create(CreateClientDTO clientDTO, Long compteId) {
         ClientEntity entityToSave = ClientMapper.toEntity(clientDTO);
-        entityToSave.setCompteId(4L); // Compte par défaut
+        entityToSave.setCompteId(compteId);
         ClientEntity savedEntity = clientRepository.save(entityToSave);
         return ClientMapper.toDTO(savedEntity);
     }

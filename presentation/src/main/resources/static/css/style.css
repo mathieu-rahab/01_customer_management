@@ -106,3 +106,35 @@ input.invalid {
     font-size: 0.85rem;
     color: #dc2626;
 }
+
+.user-bar {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.user-bar form {
+    width: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.link-button {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--primary);
+    background: none;
+    font-weight: 600;
+}
+
+.link-button:hover {
+    background: none;
+    text-decoration: underline;
+}
