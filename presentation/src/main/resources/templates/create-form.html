@@ -6,6 +6,13 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+<div class="user-bar" th:if="${utilisateurConnecte}">
+    <span>Connecté en tant que <strong th:text="${utilisateurConnecte}"></strong></span>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="link-button">Se déconnecter</button>
+    </form>
+</div>
+
 <h1>Créer un client</h1>
 
 <p class="success" th:if="${success}" th:text="${success}"></p>
