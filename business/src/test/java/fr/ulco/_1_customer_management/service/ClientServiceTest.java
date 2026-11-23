@@ -101,8 +101,8 @@ class ClientServiceTest {
     }
 
     @Test
-    @DisplayName("create enregistre un nouveau client sans ID, rattaché au compte par défaut")
-    void doitCreerLeClientAvecLeCompteParDefaut() {
+    @DisplayName("create enregistre un nouveau client sans ID, rattaché au compte donné")
+    void doitCreerLeClientDansLeCompteDonne() {
         // Arrange
         CreateClientDTO dto = new CreateClientDTO();
         dto.setNom("Martin");
@@ -117,18 +117,18 @@ class ClientServiceTest {
         });
 
         // Act
-        ClientDTO result = clientService.create(dto);
+        ClientDTO result = clientService.create(dto, 7L);
 
-        // Assert : l'entité envoyée au repository n'a pas d'ID et a le compte par défaut
+        // Assert : l'entité envoyée au repository n'a pas d'ID et est rattachée au compte 7
         ArgumentCaptor<ClientEntity> captor = ArgumentCaptor.forClass(ClientEntity.class);
         verify(clientRepository).save(captor.capture());
         ClientEntity envoye = captor.getValue();
-        assertEquals(4L, envoye.getCompteId());
+        assertEquals(7L, envoye.getCompteId());
         assertEquals("Martin", envoye.getNom());
 
         assertEquals(10L, result.getId());
         assertEquals("Arras", result.getVille());
-        assertEquals(4L, result.getCompteId());
+        assertEquals(7L, result.getCompteId());
     }
 
     @Test
