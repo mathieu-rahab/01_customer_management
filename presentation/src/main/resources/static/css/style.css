@@ -1,0 +1,140 @@
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: 1.75rem;
+}
+
+form {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+form > div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+label {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+input {
+    padding: 10px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+.success {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-radius: 8px;
+}
+
+input.invalid {
+    border-color: #dc2626;
+}
+
+.field-error {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
+
+.user-bar {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.user-bar form {
+    width: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.link-button {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--primary);
+    background: none;
+    font-weight: 600;
+}
+
+.link-button:hover {
+    background: none;
+    text-decoration: underline;
+}

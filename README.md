@@ -1,0 +1,2 @@
+# 01_customer_management
+[![Coverage](https://img.shields.io/sonar/coverage/j2ee-customer-management_01-test/dev?server=https%3A%2F%2Fsonarcloud.io&logo=sonarcloud)](https://sonarcloud.io/summary/overall?id=j2ee-customer-management_01-test&branch=dev)
