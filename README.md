@@ -1,2 +1,2 @@
 # 01_customer_management
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=j2ee-customer-management_01-test&metric=coverage&branch=dev)](https://sonarcloud.io/summary/overall?id=j2ee-customer-management_01-test&branch=dev)
+[![Coverage](https://img.shields.io/sonar/coverage/j2ee-customer-management_01-test/dev?server=https%3A%2F%2Fsonarcloud.io&logo=sonarcloud)](https://sonarcloud.io/summary/overall?id=j2ee-customer-management_01-test&branch=dev)
